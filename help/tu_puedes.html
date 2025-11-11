@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti, Mi Amor ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            color: white;
+            z-index: 10;
+            position: relative;
+            padding: 20px;
+            max-width: 800px;
+        }
+
+        .start-screen {
+            animation: fadeIn 1s ease-in;
+        }
+
+        .start-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 20px 40px;
+            font-size: 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-top: 30px;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .message-screen {
+            display: none;
+        }
+
+        .message {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideIn 1s ease-out;
+            line-height: 1.6;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            font-style: italic;
+            opacity: 0.9;
+            animation: fadeIn 2s ease-in;
+            margin-top: 20px;
+        }
+
+        /* Corazones flotantes */
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.7;
+        }
+
+        /* Estrellas brillantes */
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        /* Mensaje especial que aparece */
+        .special-message {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: slideUp 1.5s ease-out;
+        }
+
+        .love-note {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #fff;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .signature {
+            font-size: 22px;
+            font-style: italic;
+            margin-top: 30px;
+            color: #ffd700;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { 
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from { 
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            50% { 
+                transform: translateY(-40px) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        /* Partículas de luz */
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: rise 3s linear infinite;
+        }
+
+        @keyframes rise {
+            from {
+                transform: translateY(100vh) scale(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .glow {
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #667eea;
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="enemy.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="start-screen" id="startScreen">
+            <h1 class="message glow">Para la persona más especial ❤️</h1>
+            <p class="subtitle">Haz clic para comenzar...</p>
+            <button class="start-btn" onclick="startExperience()">Abrir ❤️</button>
+        </div>
+
+        <div class="message-screen" id="messageScreen">
+            <h1 class="message glow">Sé que hoy fue un día difícil...</h1>
+            <div class="special-message">
+                <div class="love-note">
+                    💫 Pero quiero que sepas algo importante:<br><br>
+                    
+                    ✨ <strong>Eres increíblemente fuerte.</strong> Aunque hoy haya sido duro, aquí estás, y eso ya es una victoria.<br><br>
+                    
+                    💖 <strong>No estás sola.</strong> Estoy aquí para ti, siempre. En los buenos y en los malos momentos.<br><br>
+                    
+                    🌟 <strong>Esto pasará.</strong> Los días malos no duran para siempre. Mañana será un nuevo comienzo.<br><br>
+                    
+                    💝 <strong>Te admiro tanto.</strong> Tu fortaleza, tu corazón, tu manera de ser... todo en ti es extraordinario.<br><br>
+                    
+                    🌹 <strong>Mereces toda la felicidad del mundo.</strong> Y voy a estar aquí para recordártelo cada día.<br><br>
+                    
+                    Recuerda: aunque hoy te sientas como si tuvieras enemigos en tu camino, juntos podemos superar cualquier cosa. Tú eres mi inspiración. 💪❤️
+                </div>
+                <div class="signature">
+                    Con todo mi amor,<br>
+                    Tu persona especial 💕
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones flotantes
+        function createHearts() {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                document.body.appendChild(heart);
+            }
+        }
+
+        // Crear estrellas brillantes
+        function createStars() {
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(star);
+            }
+        }
+
+        // Crear partículas flotantes
+        function createParticles() {
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 5 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 3000);
+            }, 300);
+        }
+
+        function startExperience() {
+            const music = document.getElementById('bgMusic');
+            const startScreen = document.getElementById('startScreen');
+            const messageScreen = document.getElementById('messageScreen');
+            
+            // Reproducir música
+            music.play().catch(e => console.log('Error al reproducir música:', e));
+            
+            // Cambiar pantallas
+            startScreen.style.animation = 'fadeIn 0.5s reverse';
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+                messageScreen.style.display = 'block';
+            }, 500);
+        }
+
+        // Inicializar efectos visuales
+        createHearts();
+        createStars();
+        createParticles();
+    </script>
+</body>
+</html>
